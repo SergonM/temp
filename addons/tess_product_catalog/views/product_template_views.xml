@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_catalog_fields" model="ir.ui.view">
+        <field name="name">product.template.form.catalog.fields</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+                 <xpath expr="//group[@name='group_general']" position="inside">
+                  <field name="catalog_image_url"
+                      placeholder="https://example.com/imagen.jpg"
+                      invisible="product_variant_count &gt; 1"/>
+                  <field name="catalog_is_catalog"
+                      invisible="product_variant_count &gt; 1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_tree_view_catalog_fields" model="ir.ui.view">
+        <field name="name">product.template.list.catalog.fields</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='name']" position="after">
+                <field name="catalog_image_url" optional="show"/>
+                <field name="catalog_is_catalog" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_product_form_view_catalog_fields" model="ir.ui.view">
+        <field name="name">product.product.form.catalog.fields</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <field name="barcode" position="after">
+                <field name="catalog_image_url" placeholder="https://example.com/imagen.jpg"/>
+                <field name="catalog_is_catalog"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_variant_easy_form_view_catalog_fields" model="ir.ui.view">
+        <field name="name">product.product.easy.form.catalog.fields</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='codes']" position="inside">
+                <field name="catalog_image_url" placeholder="https://example.com/imagen.jpg"/>
+                <field name="catalog_is_catalog"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_product_tree_view_catalog_fields" model="ir.ui.view">
+        <field name="name">product.product.tree.catalog.fields</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='barcode']" position="after">
+                <field name="catalog_image_url" optional="hide"/>
+                <field name="catalog_is_catalog" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
